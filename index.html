@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>To My Love - Four Months</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #020202;
+    --text-main: rgba(255, 255, 255, 0.85);
+    --text-muted: rgba(255, 255, 255, 0.4);
+    --accent: rgba(255, 255, 255, 0.95);
+  }
+
+  * { box-sizing: border-box; }
+
+  body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* --- Cinematic Film Grain --- */
+  .grain {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  /* --- Breathing Background Curves --- */
+  .breathing-curves {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 150vw; height: 150vh;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 5s ease-in-out;
+  }
+  
+  .breathing-curves path {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.08); 
+    stroke-width: 1px;
+    transform-origin: center;
+  }
+
+  .play-anim .breathing-curves {
+    opacity: 1;
+  }
+
+  .play-anim .curve-1 { animation: breathe 12s infinite alternate ease-in-out; }
+  .play-anim .curve-2 { animation: breathe 14s infinite alternate-reverse ease-in-out; }
+  .play-anim .curve-3 { animation: breathe 16s infinite alternate ease-in-out; }
+
+  @keyframes breathe {
+    0% { transform: scale(0.9) rotate(-2deg); stroke-width: 0.5px; opacity: 0.3; }
+    100% { transform: scale(1.1) rotate(2deg); stroke-width: 1.5px; opacity: 1; }
+  }
+
+  /* --- Intro Screen --- */
+  .intro-screen {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-deep);
+    z-index: 100;
+    cursor: pointer;
+    transition: opacity 3s ease-in-out, visibility 3s;
+  }
+  
+  .intro-text {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    letter-spacing: 6px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    animation: pulse 4s infinite ease-in-out;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.2; transform: scale(0.98); }
+    50% { opacity: 0.8; transform: scale(1); }
+  }
+
+  /* --- Main Content --- */
+  .story-container {
+    position: relative;
+    z-index: 10;
+    width: 85%;
+    max-width: 550px;
+    margin: 0 auto;
+    padding: 12vh 0;
+    display: none;
+    opacity: 0;
+  }
+
+  /* --- Typography & Copy --- */
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.2rem, 5vw, 1.5rem);
+    font-weight: 400;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 4rem;
+    color: var(--accent);
+  }
+
+  p {
+    font-size: clamp(1.1rem, 4.5vw, 1.3rem);
+    line-height: 2;
+    margin-bottom: 3rem;
+    color: var(--text-main);
+    text-align: justify;
+    text-align-last: center;
+  }
+
+  strong {
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .signature {
+    text-align: center;
+    margin-top: 6rem;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--accent);
+    line-height: 1.6;
+  }
+
+  .date {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    margin-top: 1.5rem;
+    color: var(--text-muted);
+    font-style: normal;
+    text-transform: uppercase;
+  }
+
+  /* --- Animation Sequences --- */
+  .anim-text {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(20px);
+  }
+
+  .play-anim .seq-1 { animation: cinematicReveal 4s ease forwards 2s; }
+  .play-anim .seq-2 { animation: cinematicReveal 4s ease forwards 7s; }
+  .play-anim .seq-3 { animation: cinematicReveal 4s ease forwards 14s; }
+  .play-anim .seq-4 { animation: cinematicReveal 4s ease forwards 21s; }
+  .play-anim .seq-5 { animation: cinematicReveal 5s ease forwards 28s; }
+
+  @keyframes cinematicReveal {
+    0% { opacity: 0; filter: blur(12px); transform: translateY(20px); }
+    100% { opacity: 1; filter: blur(0); transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+  <audio id="bg-music" loop>
+    <source src="R.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="grain"></div>
+
+  <div class="intro-screen" id="intro-screen" onclick="startExperience()">
+    <span class="intro-text">Touch to Open</span>
+  </div>
+
+  <div class="story-container" id="story-container">
+    
+    <svg class="breathing-curves" viewBox="0 0 200 200" preserveAspectRatio="none">
+      <path class="curve-1" d="M -50 100 Q 50 50 100 100 T 250 100" />
+      <path class="curve-2" d="M -50 120 Q 70 180 120 100 T 250 80" />
+      <path class="curve-3" d="M -50 80 Q 80 20 140 100 T 250 120" />
+    </svg>
+
+    <h1 class="anim-text seq-1">Four Months</h1>
+
+    <p class="anim-text seq-2">
+      My love, I carry a profound weight. Knowing my silence caused you so much pain… there are no words, no excuses that can truly lessen it. Acknowledging my profound failing, that I allowed the distance to grow without justification, is genuinely heavy.
+    </p>
+
+    <p class="anim-text seq-3">
+      There is no external explanation. I fell into an internal darkness, a silence so complete I felt incapable of breaking it. Every day I chose retreat over vulnerability, and in doing so, I chose silence over <strong>us</strong>. Acknowledging this profound failing, this willingness to let quiet become separation, is incredibly heavy. No external force can justify the quiet I allowed.
+    </p>
+
+    <p class="anim-text seq-4">
+      Yet, even in that stillness, my thoughts were exclusively of you. Crushing clarity about the light I was dimming, the love I was hurting. Realizing your grace and patience in the face of my excuse-free silence… it only deepens the heavy regret I feel. My love has always been boundless, and realizing how deeply I've jeopardized that love, without reason, is genuinely heavy.
+    </p>
+
+    <div class="anim-text seq-5 signature">
+      I love you.<br>Deeply, truly, and eternally.
+      <span class="date">Happy Anniversary</span>
+    </div>
+  </div>
+
+  <script>
+    function startExperience() {
+      const intro = document.getElementById('intro-screen');
+      const story = document.getElementById('story-container');
+      const music = document.getElementById('bg-music');
+      
+      // Attempt to play the piano music
+      music.volume = 0.6; // Set a gentle volume
+      music.play().catch(error => {
+        console.log("Audio playback was prevented. Ensure R.mp3 is in the folder.");
+      });
+
+      // Fade out intro
+      intro.style.opacity = '0';
+      
+      setTimeout(() => {
+        intro.style.visibility = 'hidden';
+        intro.style.display = 'none';
+        
+        // Show and animate main story
+        story.style.display = 'block';
+        
+        // Slight delay before fading in container to ensure smooth transition
+        requestAnimationFrame(() => {
+          story.style.transition = 'opacity 2s ease-in-out';
+          story.style.opacity = '1';
+          
+          // Adding this class triggers both the text reveals AND the breathing curves
+          document.body.classList.add('play-anim');
+        });
+      }, 3000); // 3 second cinematic fade-out for the intro screen
+    }
+  </script>
+</body>
+</html>
